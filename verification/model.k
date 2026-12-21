@@ -19,5 +19,10 @@ fn main() {
             law(k, want, rc == 0, ok); k += 1;
         } }
     }
+    var m1 = fs_metadata::Metadata { .. };
+    var m2 = fs_metadata::Metadata { .. };
+    let r1 = fs_metadata::stat_path(home, "a", false, m1);
+    let r2 = fs_metadata::stat_path(home, "c", false, m2);
+    law(k, true, r1 == 0 && r2 == 0, fs_metadata::is_file(m1) && fs_metadata::is_dir(m2) && !fs_metadata::is_readonly(m1) && !fs_metadata::is_executable(m1) && fs_metadata::same_file_meta(m1, m1) && !fs_metadata::same_file_meta(m1, m2));
     assert(delete_file(file) && delete_file(link) && delete_dir(dir) && delete_dir(home));
 }

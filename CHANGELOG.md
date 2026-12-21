@@ -2,6 +2,14 @@
 
 All notable changes to `k-fs-metadata` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `is_file`, `is_dir`, `is_symlink`, `is_readonly`, `is_executable`, and `same_file_meta`.
+
+### Changed
+- Optimized `stat_path` to validate `name` before `stat_kind(root)` and reuse the resolved path buffer.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

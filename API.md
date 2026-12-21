@@ -3,8 +3,14 @@
 建议导入名为 `fs_metadata`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-stat_path(input, options) -> Result
-metadata_diagnostic(error) -> Diagnostic
+metadata_diagnostic(rc) -> const u8[:]
+stat_path(root, name, follow, out) -> i64
+is_file(m) -> bool
+is_dir(m) -> bool
+is_symlink(m) -> bool
+is_readonly(m) -> bool
+is_executable(m) -> bool
+same_file_meta(a, b) -> bool
 ```
 
 | 契约 | 含义 |
