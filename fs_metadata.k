@@ -2,9 +2,9 @@ namespace fs_metadata;
 import std;
 import os;
 struct Metadata { kind: i32 = 0, mode: i32 = 0, size: i64 = 0, mtime_seconds: i64 = 0, link: bool = false }
-fn metadata_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid path"; } if rc == 2 { return "inaccessible"; } if rc == 3 { return "outside root"; } return "unstable metadata"; }
+inline fn metadata_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "invalid path"; } if rc == 2 { return "inaccessible"; } if rc == 3 { return "outside root"; } return "unstable metadata"; }
 // One component below a trusted directory, no traversal. A followed link must resolve inside root.
-fn stat_path(root: const u8[:], name: const u8[:], follow: bool, out: Metadata&) -> i64 {
+inline fn stat_path(root: const u8[:], name: const u8[:], follow: bool, out: Metadata&) -> i64 {
     if contains(root, 0) || stat_kind(root, false) != 2 || name.len == 0 || name == "." || name == ".." || contains(name, 47) || contains(name, 0) { return 1; }
     var base = str(""); if !realpath(root, base) { return 2; } if base.len > 1 { base.push(47); }
     let path = str(base, name); let raw = stat_kind(path, false); if raw == 0 { return 2; }
