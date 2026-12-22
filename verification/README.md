@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `b5cffdf04147cf0d1ce8b59b1254c675e30087ef`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2c70edf81e49296a46045a2a1e24b0d997cb0fab`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为读取可信 POSIX 根目录下单个项目的类型、权限、字节数、修改秒及链接标志，可选跟随指向根内的符号链接。错误不覆盖目标。假设检查期间路径未变，非原子快照，不提供对抗并发替换的隔离；标准库修改时间 -1 无法区分错误和纪元前一秒。
-- [独立判据及枚举](model.k) 生成 128 个观察值，期望为真的有 48 个，为假的有 80 个。
+- [独立判据及枚举](model.k) 生成 129 个观察值，期望为真的有 49 个，为假的有 80 个。
 - 输入边界为0–7 字节文件、八种名称和两种链接策略，核对文件、目录、链接、空项、越界路径及失败保留。端到端另测指定修改时间、外部链接、断链、空文件、非 root 权限拒绝和重放。
-- 契约文件 SHA-256 为 `f22e9a7c66bd3defe35df937996002cd8b75d1733b773556c0b1aae33458090c`。
+- 契约文件 SHA-256 为 `20862ff6e5bb6c1d5feee80451e462871ddc186480743f38fb45e1c3c3b6b312`。
 
 ## 结果
 
 ```text
-states: 255 generated, 128 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=127 Evaluate=127
-VERDICT: PASS
 states: 257 generated, 129 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=128 Evaluate=128
+VERDICT: PASS
+states: 259 generated, 130 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=129 Evaluate=129
 VERDICT: PASS
 ```
 
